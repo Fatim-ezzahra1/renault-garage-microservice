@@ -1,4 +1,14 @@
 package com.renault.mapper;
 
-public class AccessoryMapper {
+import com.renault.dto.AccessoryDTO;
+import com.renault.model.Accessory;
+import org.mapstruct.*;
+
+@Mapper(componentModel = "spring")
+public interface AccessoryMapper {
+
+    @Mapping(source = "vehicle.id", target = "vehicleId")
+    AccessoryDTO toDto(Accessory accessory);
+    @Mapping(source = "vehicleId", target = "vehicle.id")
+    Accessory toEntity(AccessoryDTO accessoryDTO);
 }
