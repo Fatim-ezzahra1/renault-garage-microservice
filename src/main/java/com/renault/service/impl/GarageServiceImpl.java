@@ -1,4 +1,84 @@
 package com.renault.service.impl;
 
-public class GarageServiceImpl {
+import com.renault.dto.GarageDTO;
+import com.renault.exception.ResourceNotFoundException;
+import com.renault.mapper.GarageMapper;
+import com.renault.model.Garage;
+import com.renault.model.enums.FuelType;
+import com.renault.repository.GarageRepository;
+import com.renault.service.GarageService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.context.MessageSource;
+import org.springframework.context.i18n.LocaleContextHolder;
+import org.springframework.data.domain.*;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class GarageServiceImpl implements GarageService {
+    private final GarageRepository garageRepository;
+    private final GarageMapper garageMapper;
+    private final MessageSource messageSource;
+
+    @Override
+    public GarageDTO createGarage(GarageDTO garageDTO) {
+        var garage = garageMapper.toEntity(garageDTO);
+//        if (garage.getOpeningTimes() != null) {
+//            garage.getOpeningTimes().forEach(ot -> ot.setGarage(garage));
+//        }
+        return garageMapper.toDto(garageRepository.save(garage));
+    }
+
+    @Override
+    public GarageDTO updateGarage(Long id, GarageDTO garageDTO) {
+        Garage garage = garageRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        messageSource.getMessage(
+                                "garage.not-found",
+                                null,
+                                LocaleContextHolder.getLocale())));
+
+        garage.setName(garageDTO.name());
+        garage.setAddress(garageDTO.address());
+        garage.setPhoneNumber(garageDTO.phoneNumber());
+        garage.setEmail(garageDTO.email());
+        //garageEntity.setOpeningTimes((List<OpeningTimeEntity>) garageDTO.openingTimes());
+
+        return garageMapper.toDto(garageRepository.save(garage));
+    }
+
+    @Override
+    public void deleteGarage(Long id) {
+        garageRepository.deleteById(id);
+    }
+
+    @Override
+    public GarageDTO getGarage(Long id) {
+        Garage garageEntity = garageRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        messageSource.getMessage(
+                                "garage.not-found",
+                                null,
+                                LocaleContextHolder.getLocale())));
+        return garageMapper.toDto(garageEntity);
+    }
+
+    @Override
+    public Page<GarageDTO> getAllGarages(Pageable pageable) {
+        return garageRepository.findAll(pageable).map(garageMapper::toDto);
+    }
+
+    @Override
+    public List<GarageDTO> searchGaragesByFuelType(FuelType fuelType) {
+        return garageRepository.findGaragesByVehicleFuelType(fuelType)
+                .stream().map(garageMapper::toDto).toList();
+    }
+
+    @Override
+    public List<GarageDTO> searchGaragesByAccessoryName(String accessoryName) {
+        return garageRepository.findGaragesByAccessoryName(accessoryName)
+                .stream().map(garageMapper::toDto).toList();
+    }
 }
