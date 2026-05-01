@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/garages")
+@RequestMapping("/api/garages/v1")
 @RequiredArgsConstructor
 public class GarageController {
     private final GarageService garageService;

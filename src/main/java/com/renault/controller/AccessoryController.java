@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/accessories")
+@RequestMapping("/api/accessories/v1")
 @RequiredArgsConstructor
 public class AccessoryController {
     private final AccessoryService accessoryService;
