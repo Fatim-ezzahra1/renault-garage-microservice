@@ -31,10 +31,9 @@ public class Garage {
     @Column(unique = true)
     private String email;
 
-    @ElementCollection
-    @CollectionTable(name = "garage_opening_times", joinColumns = @JoinColumn(name = "garage_id"))
-    @MapKeyColumn(name = "day_of_week")
-    private Map<DayOfWeek, List<OpeningTime>> openingTimes = new HashMap<>();
+    @OneToMany(mappedBy = "garage", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<OpeningTime> openingTimes = new ArrayList<>();
+
 
     @OneToMany(mappedBy = "garage", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Vehicle> vehicles = new ArrayList<>();

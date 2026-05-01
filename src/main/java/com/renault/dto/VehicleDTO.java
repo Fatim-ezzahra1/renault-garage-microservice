@@ -9,7 +9,7 @@ public record VehicleDTO(
         String brand,
         @NotNull(message = "Manufacture year is mandatory")
         @Positive(message = "Manufacture year must be positive")
-        @Min(value = 1886, message = "Manufacture year must be after 1885")
+        @Min(value = 1900, message = "Manufacture year must be after 1900")
         int manufactureYear,
         @NotNull(message = "Fuel type is mandatory")
         FuelType fuelType,

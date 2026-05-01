@@ -22,13 +22,14 @@ public class GarageServiceImpl implements GarageService {
     private final GarageMapper garageMapper;
     private final MessageSource messageSource;
 
+
     @Override
     public GarageDTO createGarage(GarageDTO garageDTO) {
         var garage = garageMapper.toEntity(garageDTO);
-//        if (garage.getOpeningTimes() != null) {
-//            garage.getOpeningTimes().forEach(ot -> ot.setGarage(garage));
-//        }
-        return garageMapper.toDto(garageRepository.save(garage));
+        if (garage.getOpeningTimes() != null) {
+            garage.getOpeningTimes().forEach(ot -> ot.setGarage(garage));
+        }
+        return garageMapper.toDTO(garageRepository.save(garage));
     }
 
     @Override
@@ -46,7 +47,7 @@ public class GarageServiceImpl implements GarageService {
         garage.setEmail(garageDTO.email());
         //garageEntity.setOpeningTimes((List<OpeningTimeEntity>) garageDTO.openingTimes());
 
-        return garageMapper.toDto(garageRepository.save(garage));
+        return garageMapper.toDTO(garageRepository.save(garage));
     }
 
     @Override
@@ -62,23 +63,23 @@ public class GarageServiceImpl implements GarageService {
                                 "garage.not-found",
                                 null,
                                 LocaleContextHolder.getLocale())));
-        return garageMapper.toDto(garageEntity);
+        return garageMapper.toDTO(garageEntity);
     }
 
     @Override
     public Page<GarageDTO> getAllGarages(Pageable pageable) {
-        return garageRepository.findAll(pageable).map(garageMapper::toDto);
+        return garageRepository.findAll(pageable).map(garageMapper::toDTO);
     }
 
     @Override
     public List<GarageDTO> searchGaragesByFuelType(FuelType fuelType) {
         return garageRepository.findGaragesByVehicleFuelType(fuelType)
-                .stream().map(garageMapper::toDto).toList();
+                .stream().map(garageMapper::toDTO).toList();
     }
 
     @Override
     public List<GarageDTO> searchGaragesByAccessoryName(String accessoryName) {
         return garageRepository.findGaragesByAccessoryName(accessoryName)
-                .stream().map(garageMapper::toDto).toList();
+                .stream().map(garageMapper::toDTO).toList();
     }
 }

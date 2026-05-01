@@ -1,5 +1,6 @@
 package com.renault.model;
 
+import com.renault.model.enums.AccessoryType;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -25,7 +26,7 @@ public class Accessory {
     private BigDecimal price;
 
     @Enumerated(EnumType.STRING)
-    private AccessType type;
+    private AccessoryType type;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "vehicle_id")

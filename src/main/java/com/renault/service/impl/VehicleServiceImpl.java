@@ -23,7 +23,7 @@ public class VehicleServiceImpl implements VehicleService {
     //private final VehicleEventProducer eventProducer;
     private final MessageSource messageSource;
     @Value("${max.vehicles.per.garage}")
-    private final int MAX_VEHICLES_PER_GARAGE;
+    private int MAX_VEHICLES_PER_GARAGE;
 
     @Override
     public VehicleDTO addVehicleToGarage(VehicleDTO vehicleDTO) {
