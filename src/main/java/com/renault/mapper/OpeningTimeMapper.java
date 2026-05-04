@@ -15,7 +15,7 @@ public interface OpeningTimeMapper {
     OpeningTime toEntity(OpeningTimeDTO openingTimeDTO);
 
     default Map<DayOfWeek, List<OpeningTimeDTO>> toDTOMap(List<OpeningTime> entities) {
-        if (entities == null) return null;
+        if (entities == null) return Collections.emptyMap();
         return entities.stream()
                 .collect(Collectors.groupingBy(
                         OpeningTime::getDayOfWeek,
@@ -24,12 +24,12 @@ public interface OpeningTimeMapper {
     }
 
     default List<OpeningTime> toEntityList(Map<DayOfWeek, List<OpeningTimeDTO>> dtoMap) {
-        if (dtoMap == null) return null;
+        if (dtoMap == null) return Collections.emptyList();
         return dtoMap.entrySet().stream()
                 .flatMap(entry -> entry.getValue().stream()
                         .map(dto -> toEntity(dto, entry.getKey()))
                 )
-                .collect(Collectors.toList());
+                .toList();
     }
 
     OpeningTimeDTO toDTO(OpeningTime entity);

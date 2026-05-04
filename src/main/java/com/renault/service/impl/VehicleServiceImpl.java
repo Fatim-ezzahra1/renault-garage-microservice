@@ -1,6 +1,8 @@
 package com.renault.service.impl;
 
 import com.renault.dto.VehicleDTO;
+import com.renault.event.VehicleCreatedEvent;
+import com.renault.event.producer.VehicleEventProducer;
 import com.renault.exception.*;
 import com.renault.mapper.VehicleMapper;
 import com.renault.model.*;
@@ -20,7 +22,7 @@ public class VehicleServiceImpl implements VehicleService {
     private final VehicleRepository vehicleRepository;
     private final GarageRepository garageRepository;
     private final VehicleMapper vehicleMapper;
-    //private final VehicleEventProducer eventProducer;
+    private final VehicleEventProducer eventProducer;
     private final MessageSource messageSource;
     @Value("${max.vehicles.per.garage}")
     private int MAX_VEHICLES_PER_GARAGE;
@@ -32,7 +34,7 @@ public class VehicleServiceImpl implements VehicleService {
                         messageSource.getMessage(
                                 "garage.not-found",
                                 null,
-                                null)));
+                                LocaleContextHolder.getLocale())));
 
         if (garage.getVehicles().size() >= MAX_VEHICLES_PER_GARAGE) {
             throw new GarageFullException(messageSource.getMessage(
@@ -47,13 +49,13 @@ public class VehicleServiceImpl implements VehicleService {
         Vehicle vehicleEntity1 = vehicleRepository.save(vehicle);
         VehicleDTO result = vehicleMapper.toDto(vehicleEntity1);
 
-//        VehicleCreatedEvent event = VehicleCreatedEvent.builder()
-//                .id(vehicleEntity1.getId())
-//                .brand(vehicleEntity1.getBrand())
-//                .model(vehicleEntity1.getModel())
-//                .garageId(garageEntity.getId())
-//                .build();
-//        eventProducer.sendEvent(event);
+        VehicleCreatedEvent event = VehicleCreatedEvent.builder()
+                .id(vehicleEntity1.getId())
+                .brand(vehicleEntity1.getBrand())
+                .model(vehicleEntity1.getModel())
+                .garageId(garage.getId())
+                .build();
+        eventProducer.sendEvent(event);
 
         return result;
     }
@@ -64,7 +66,7 @@ public class VehicleServiceImpl implements VehicleService {
             throw new ResourceNotFoundException(
                     messageSource.getMessage(
                             "garage.not-found",
-                            null,null)
+                            null,LocaleContextHolder.getLocale())
             );
         }
         return vehicleRepository.findByGarageId(garageId)

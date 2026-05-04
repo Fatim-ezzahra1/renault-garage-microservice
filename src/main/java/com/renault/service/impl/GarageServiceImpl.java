@@ -3,7 +3,7 @@ package com.renault.service.impl;
 import com.renault.dto.GarageDTO;
 import com.renault.exception.ResourceNotFoundException;
 import com.renault.mapper.GarageMapper;
-import com.renault.model.Garage;
+import com.renault.model.*;
 import com.renault.model.enums.FuelType;
 import com.renault.repository.GarageRepository;
 import com.renault.service.GarageService;
@@ -45,7 +45,7 @@ public class GarageServiceImpl implements GarageService {
         garage.setAddress(garageDTO.address());
         garage.setPhoneNumber(garageDTO.phoneNumber());
         garage.setEmail(garageDTO.email());
-        //garageEntity.setOpeningTimes((List<OpeningTimeEntity>) garageDTO.openingTimes());
+        garage.setOpeningTimes((List<OpeningTime>) garageDTO.openingTimes());
 
         return garageMapper.toDTO(garageRepository.save(garage));
     }

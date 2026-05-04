@@ -1,6 +1,8 @@
 package com.renault.service.impl;
 
 import com.renault.dto.VehicleDTO;
+import com.renault.event.VehicleCreatedEvent;
+import com.renault.event.producer.VehicleEventProducer;
 import com.renault.exception.*;
 import com.renault.mapper.VehicleMapper;
 import com.renault.model.*;
@@ -15,7 +17,7 @@ import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-public class VehicleServiceImplTest {
+class VehicleServiceImplTest {
 
     @Mock
     private VehicleRepository vehicleRepository;
@@ -30,8 +32,8 @@ public class VehicleServiceImplTest {
     private MessageSource messageSource;
 
 
-//    @Mock
-//    private VehicleEventProducer eventProducer;
+    @Mock
+    private VehicleEventProducer eventProducer;
 
     @InjectMocks
     private VehicleServiceImpl vehicleService;
@@ -66,7 +68,7 @@ public class VehicleServiceImplTest {
 
         assertEquals(vehicleDTO, result);
         verify(vehicleRepository).save(vehicle);
-        //verify(eventProducer).sendEvent(any(VehicleCreatedEvent.class));
+        verify(eventProducer).sendEvent(any(VehicleCreatedEvent.class));
     }
 
     @Test
@@ -76,7 +78,7 @@ public class VehicleServiceImplTest {
         assertThrows(ResourceNotFoundException.class,
                 () -> vehicleService.addVehicleToGarage(vehicleDTO));
         verify(vehicleRepository, never()).save(any());
-        //verify(eventProducer, never()).sendEvent(any());
+        verify(eventProducer, never()).sendEvent(any());
     }
 
     @Test
@@ -92,7 +94,7 @@ public class VehicleServiceImplTest {
         assertThrows(GarageFullException.class,
                 () -> vehicleService.addVehicleToGarage(vehicleDTO));
         verify(vehicleRepository, never()).save(any());
-        //verify(eventProducer, never()).sendEvent(any());
+        verify(eventProducer, never()).sendEvent(any());
     }
 
     @Test
