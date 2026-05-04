@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
+import org.springframework.context.MessageSource;
 import org.springframework.data.domain.*;
 
 import java.util.List;
@@ -25,6 +26,9 @@ class GarageServiceImplTest {
 
     @Mock
     private GarageMapper garageMapper;
+
+    @Mock
+    private MessageSource messageSource;
 
     @InjectMocks
     private GarageServiceImpl garageService;

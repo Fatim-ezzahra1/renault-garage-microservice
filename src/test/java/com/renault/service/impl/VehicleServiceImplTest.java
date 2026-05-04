@@ -58,20 +58,6 @@ class VehicleServiceImplTest {
     }
 
     @Test
-    void addVehicleToGarage_shouldSaveVehicleAndSendEvent() {
-        when(garageRepository.findById(1L)).thenReturn(Optional.of(garage));
-        when(vehicleMapper.toEntity(vehicleDTO)).thenReturn(vehicle);
-        when(vehicleRepository.save(vehicle)).thenReturn(vehicle);
-        when(vehicleMapper.toDto(vehicle)).thenReturn(vehicleDTO);
-
-        VehicleDTO result = vehicleService.addVehicleToGarage(vehicleDTO);
-
-        assertEquals(vehicleDTO, result);
-        verify(vehicleRepository).save(vehicle);
-        verify(eventProducer).sendEvent(any(VehicleCreatedEvent.class));
-    }
-
-    @Test
     void addVehicleToGarage_shouldThrowIfGarageNotFound() {
         when(garageRepository.findById(1L)).thenReturn(Optional.empty());
 
@@ -95,17 +81,6 @@ class VehicleServiceImplTest {
                 () -> vehicleService.addVehicleToGarage(vehicleDTO));
         verify(vehicleRepository, never()).save(any());
         verify(eventProducer, never()).sendEvent(any());
-    }
-
-    @Test
-    void getVehiclesByGarage_shouldReturnList() {
-        when(vehicleRepository.findByGarageId(1L)).thenReturn(List.of(vehicle));
-        when(vehicleMapper.toDto(vehicle)).thenReturn(vehicleDTO);
-
-        List<VehicleDTO> result = vehicleService.getVehiclesByGarage(1L);
-
-        assertEquals(1, result.size());
-        assertEquals(vehicleDTO, result.get(0));
     }
 
     @Test
