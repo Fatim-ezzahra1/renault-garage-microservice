@@ -57,6 +57,25 @@ class VehicleServiceImplTest {
         garage.setVehicles(new ArrayList<>());
     }
 
+
+    @Test
+    void addVehicleToGarage_shouldSaveVehicleAndSendEvent() {
+
+        VehicleDTO vehicleDTO=new VehicleDTO(1L, "BMW", 2020, FuelType.DIESEL,"X5",1L);
+        when(garageRepository.findById(1L)).thenReturn(Optional.of(garage));
+        Garage garage= mock(Garage.class);
+        when(vehicleMapper.toEntity(vehicleDTO)).thenReturn(vehicle);
+        vehicle.setId(10L);
+        when(vehicleRepository.save(vehicle)).thenReturn(vehicle);
+        when(vehicleMapper.toDto(vehicle)).thenReturn(vehicleDTO);
+
+        VehicleDTO result = vehicleService.addVehicleToGarage(vehicleDTO);
+
+        assertEquals(vehicleDTO, result);
+        verify(vehicleRepository).save(vehicle);
+        verify(eventProducer).sendEvent(any(VehicleCreatedEvent.class));
+    }
+
     @Test
     void addVehicleToGarage_shouldThrowIfGarageNotFound() {
         when(garageRepository.findById(1L)).thenReturn(Optional.empty());
@@ -81,6 +100,17 @@ class VehicleServiceImplTest {
                 () -> vehicleService.addVehicleToGarage(vehicleDTO));
         verify(vehicleRepository, never()).save(any());
         verify(eventProducer, never()).sendEvent(any());
+    }
+
+    @Test
+    void getVehiclesByGarage_shouldReturnList() {
+        when(vehicleRepository.findByGarageId(1L)).thenReturn(List.of(vehicle));
+        when(vehicleMapper.toDto(vehicle)).thenReturn(vehicleDTO);
+
+        List<VehicleDTO> result = vehicleService.getVehiclesByGarage(1L);
+
+        assertEquals(1, result.size());
+        assertEquals(vehicleDTO, result.get(0));
     }
 
     @Test
