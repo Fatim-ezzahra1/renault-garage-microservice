@@ -46,7 +46,14 @@ public class GarageServiceImpl implements GarageService {
         garage.setAddress(garageDTO.address());
         garage.setPhoneNumber(garageDTO.phoneNumber());
         garage.setEmail(garageDTO.email());
-        garage.setOpeningTimes(openingTimeMapper.toEntityList(garageDTO.openingTimes()));
+        if (garageDTO.openingTimes() != null) {
+            List<OpeningTime> newOpeningTimes=garageMapper.toEntity(garageDTO).getOpeningTimes();
+            garage.getOpeningTimes().clear();
+            newOpeningTimes.forEach(ot-> ot.setGarage(garage));
+            garage.getOpeningTimes().addAll(newOpeningTimes);
+        }
+        //garage.setOpeningTimes((List<OpeningTime>) garageDTO.openingTimes());
+        //garage.setOpeningTimes(openingTimeMapper.toEntityList(garageDTO.openingTimes()));
 
         return garageMapper.toDTO(garageRepository.save(garage));
     }
