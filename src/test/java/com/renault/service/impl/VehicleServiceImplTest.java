@@ -77,6 +77,20 @@ class VehicleServiceImplTest {
     }
 
     @Test
+    void addVehicleToGarage_shouldSaveVehicleAndSendEvent() {
+        when(garageRepository.findById(1L)).thenReturn(Optional.of(garage));
+        when(vehicleMapper.toEntity(vehicleDTO)).thenReturn(vehicle);
+        when(vehicleRepository.save(vehicle)).thenReturn(vehicle);
+        when(vehicleMapper.toDto(vehicle)).thenReturn(vehicleDTO);
+
+        VehicleDTO result = vehicleService.addVehicleToGarage(vehicleDTO);
+
+        assertEquals(vehicleDTO, result);
+        verify(vehicleRepository).save(vehicle);
+        verify(eventProducer).sendEvent(any(VehicleCreatedEvent.class));
+    }
+
+    @Test
     void addVehicleToGarage_shouldThrowIfGarageNotFound() {
         when(garageRepository.findById(1L)).thenReturn(Optional.empty());
 
