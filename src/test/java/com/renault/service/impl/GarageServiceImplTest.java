@@ -36,19 +36,19 @@ class GarageServiceImplTest {
     void setUp() {
         MockitoAnnotations.openMocks(this);
 
-        garageDTO = new GarageDTO(1L, "Garage A", "123 Street", "0123456789", "garage@example.com", null);
+        garageDTO = new GarageDTO(null, "Garage A", "123 Street", "0123456789", "garage@example.com", null);
         garageEntity = new Garage();
         garageEntity.setId(1L);
         garageEntity.setName("Garage A");
         garageEntity.setAddress("123 Street");
         garageEntity.setPhoneNumber("0123456789");
         garageEntity.setEmail("garage@example.com");
+        OpeningTime openingTime = new OpeningTime();
+        garageEntity.setOpeningTimes(List.of(openingTime));
     }
 
     @Test
     void createGarage_shouldSetOpeningTimesAndSave() {
-        OpeningTime openingTime = new OpeningTime();
-        garageEntity.setOpeningTimes(List.of(openingTime));
 
         when(garageMapper.toEntity(garageDTO)).thenReturn(garageEntity);
         when(garageRepository.save(garageEntity)).thenReturn(garageEntity);
@@ -57,6 +57,7 @@ class GarageServiceImplTest {
         GarageDTO result = garageService.createGarage(garageDTO);
 
         assertEquals(garageDTO, result);
+        OpeningTime openingTime=garageEntity.getOpeningTimes().get(0);
         assertSame(garageEntity, openingTime.getGarage());
         verify(garageRepository).save(garageEntity);
     }

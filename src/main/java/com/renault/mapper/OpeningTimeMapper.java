@@ -11,8 +11,8 @@ import java.util.stream.Collectors;
 @Mapper(componentModel = "spring")
 public interface OpeningTimeMapper {
 
-    OpeningTimeDTO toDto(OpeningTime openingTime);
-    OpeningTime toEntity(OpeningTimeDTO openingTimeDTO);
+    //OpeningTimeDTO toDto(OpeningTime openingTime);
+    //OpeningTime toEntity(OpeningTimeDTO openingTimeDTO);
 
     default Map<DayOfWeek, List<OpeningTimeDTO>> toDTOMap(List<OpeningTime> entities) {
         if (entities == null) return Collections.emptyMap();
